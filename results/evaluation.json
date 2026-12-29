@@ -1,0 +1,199 @@
+{
+  "metrics": {
+    "test_size": 3080,
+    "accuracy": 0.9285714285714286,
+    "macro_f1": 0.928515685485177,
+    "baseline_accuracy": 0.9019480519480519,
+    "coverage": 0.9545454545454546,
+    "routed_accuracy": 0.9493197278911565,
+    "reviewed": 140,
+    "model": "MiniLM + TF-IDF + linear SVM",
+    "p95_ms": 3.47,
+    "ece_before": 0.7412720294161276,
+    "ece_after": 0.01241170899434527,
+    "routed_errors": 149
+  },
+  "threshold": 0.41,
+  "similarity_floor": 0.6932278871536255,
+  "temperature": 0.25634444843243775,
+  "splits": {
+    "fit": 7956,
+    "calibration": 995,
+    "tuning": 995,
+    "test": 3080
+  },
+  "confusions": [
+    {
+      "actual": "pending_top_up",
+      "predicted": "top_up_failed",
+      "count": 5
+    },
+    {
+      "actual": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 5
+    },
+    {
+      "actual": "top_up_failed",
+      "predicted": "top_up_reverted",
+      "count": 5
+    },
+    {
+      "actual": "get_disposable_virtual_card",
+      "predicted": "getting_virtual_card",
+      "count": 4
+    },
+    {
+      "actual": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 4
+    },
+    {
+      "actual": "card_arrival",
+      "predicted": "card_delivery_estimate",
+      "count": 3
+    },
+    {
+      "actual": "card_payment_wrong_exchange_rate",
+      "predicted": "wrong_exchange_rate_for_cash_withdrawal",
+      "count": 3
+    },
+    {
+      "actual": "card_delivery_estimate",
+      "predicted": "card_arrival",
+      "count": 3
+    },
+    {
+      "actual": "pin_blocked",
+      "predicted": "change_pin",
+      "count": 3
+    },
+    {
+      "actual": "pin_blocked",
+      "predicted": "card_not_working",
+      "count": 3
+    },
+    {
+      "actual": "transfer_not_received_by_recipient",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 3
+    },
+    {
+      "actual": "card_payment_not_recognised",
+      "predicted": "compromised_card",
+      "count": 3
+    }
+  ],
+  "curve": [
+    {
+      "threshold": 0.0,
+      "coverage": 0.9772727272727273,
+      "accuracy": 0.9352159468438538
+    },
+    {
+      "threshold": 0.05,
+      "coverage": 0.9772727272727273,
+      "accuracy": 0.9352159468438538
+    },
+    {
+      "threshold": 0.1,
+      "coverage": 0.9772727272727273,
+      "accuracy": 0.9352159468438538
+    },
+    {
+      "threshold": 0.15,
+      "coverage": 0.9772727272727273,
+      "accuracy": 0.9352159468438538
+    },
+    {
+      "threshold": 0.2,
+      "coverage": 0.9753246753246754,
+      "accuracy": 0.936750998668442
+    },
+    {
+      "threshold": 0.25,
+      "coverage": 0.9714285714285714,
+      "accuracy": 0.9398395721925134
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.9668831168831169,
+      "accuracy": 0.9422431161853593
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.9607142857142857,
+      "accuracy": 0.9452517742480567
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.9558441558441558,
+      "accuracy": 0.9480298913043478
+    },
+    {
+      "threshold": 0.41,
+      "coverage": 0.9545454545454546,
+      "accuracy": 0.9493197278911565
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.9477272727272728,
+      "accuracy": 0.9516957862281603
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.936038961038961,
+      "accuracy": 0.9566423864030523
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9253246753246753,
+      "accuracy": 0.9610526315789474
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9168831168831169,
+      "accuracy": 0.9642351274787535
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.9077922077922078,
+      "accuracy": 0.9678111587982833
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.8993506493506493,
+      "accuracy": 0.9700361010830325
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.8866883116883116,
+      "accuracy": 0.9721713658000732
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.8746753246753247,
+      "accuracy": 0.9743875278396437
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.8568181818181818,
+      "accuracy": 0.9768851837817355
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.8292207792207792,
+      "accuracy": 0.9823805794831637
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.7707792207792208,
+      "accuracy": 0.9886267902274642
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.5993506493506493,
+      "accuracy": 0.9956663055254604
+    }
+  ]
+}

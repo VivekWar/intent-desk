@@ -1,0 +1,8 @@
+numpy
+scikit-learn
+onnxruntime
+tokenizers==0.22.2
+fastapi
+uvicorn
+httpx
+pytest

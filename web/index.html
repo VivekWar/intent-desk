@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Intent Desk — Support Intake Console</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h6' stroke='%23FDFCF8' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%23FDE68A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to console content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M5 7h14M5 12h10M5 17h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="17.5" cy="17" r="2.2" fill="#FCD34D"/>
+          </svg>
+        </span>
+        <span class="brand-name">Intent Desk</span>
+        <span class="brand-tag" id="brand-intent-count">Banking77</span>
+      </div>
+
+      <nav class="topnav" aria-label="Console views">
+        <div class="tab-list" role="tablist" aria-label="Intent Desk tabs">
+          <button
+            type="button"
+            role="tab"
+            class="tab-btn is-active"
+            id="tab-intake"
+            aria-selected="true"
+            aria-controls="panel-intake"
+            data-view="intake"
+          >
+            Intake
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab-btn"
+            id="tab-queue"
+            aria-selected="false"
+            aria-controls="panel-queue"
+            tabindex="-1"
+            data-view="queue"
+          >
+            Review Queue
+            <span class="tab-badge" id="nav-pending-badge" aria-label="Pending tickets">0</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab-btn"
+            id="tab-evaluation"
+            aria-selected="false"
+            aria-controls="panel-evaluation"
+            tabindex="-1"
+            data-view="evaluation"
+          >
+            Evaluation
+          </button>
+        </div>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="status-pill" id="api-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Connecting</span>
+        </span>
+        <span class="threshold-pill" id="nav-threshold-pill" title="Active confidence routing threshold">
+          <span class="mono" id="nav-threshold-value">—</span>
+        </span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="global-refresh-btn"
+          title="Refresh console data"
+          aria-label="Refresh console data"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="global-alert" class="alert-banner" role="alert" hidden>
+      <span class="alert-text" id="global-alert-text"></span>
+      <button type="button" class="alert-dismiss" id="global-alert-dismiss" aria-label="Dismiss message">Dismiss</button>
+    </div>
+
+    <noscript>
+      <div class="alert-banner is-error">
+        <span>Intent Desk requires JavaScript to route tickets, review the queue, and render evaluation plots.</span>
+      </div>
+    </noscript>
+
+    <!-- Intake View -->
+    <section
+      id="panel-intake"
+      class="view-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-intake"
+      tabindex="0"
+    >
+      <div class="intake-grid">
+        <div class="card intake-composer">
+          <div class="card-header">
+            <div>
+              <h1 class="card-title">Support Ticket Intake</h1>
+              <p class="card-subtitle">
+                Classify fictional customer messages into Banking77 intents. Use fictional details only. Messages sent for review are stored locally.
+              </p>
+            </div>
+          </div>
+
+          <form id="route-form" class="route-form" novalidate>
+            <div class="field-label-row">
+              <label for="ticket-input" class="field-label">Customer message</label>
+              <span class="char-counter mono" id="ticket-char-count">0 / 600</span>
+            </div>
+            <textarea
+              id="ticket-input"
+              name="text"
+              class="ticket-textarea"
+              rows="5"
+              maxlength="600"
+              placeholder="Paste or pick a fictional support ticket message (e.g. a card delivery delay, declined payment, or pending transfer)..."
+              required
+            ></textarea>
+            <p class="field-error" id="route-input-error" role="alert" hidden></p>
+
+            <div class="composer-actions">
+              <div class="action-group">
+                <button type="submit" class="btn btn-primary" id="route-submit-btn">
+                  <span class="btn-spinner" aria-hidden="true" hidden></span>
+                  <span id="route-submit-label">Route Ticket</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="route-clear-btn">Clear</button>
+              </div>
+              <span class="shortcut-hint" aria-hidden="true">⌘/Ctrl + Enter</span>
+            </div>
+          </form>
+
+          <div class="examples-section">
+            <div class="section-eyebrow-row">
+              <h2 class="section-eyebrow">Fictional Examples</h2>
+              <span class="section-hint">Select to populate input</span>
+            </div>
+            <div class="example-grid" id="example-chips" aria-label="Fictional example messages"></div>
+          </div>
+
+          <div class="intake-footnote-strip" id="intake-stats-strip">
+            <div class="mini-stat">
+              <span class="mini-stat-label">Active Threshold</span>
+              <span class="mini-stat-value mono" id="intake-threshold-value">—</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Supported Intents</span>
+              <span class="mini-stat-value mono" id="intake-label-count">—</span>
+            </div>
+            <button type="button" class="mini-stat mini-stat-link" id="intake-open-queue-btn">
+              <span class="mini-stat-label">Pending Review</span>
+              <span class="mini-stat-value mono" id="intake-pending-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card intake-result-card" id="route-result-card" aria-live="polite">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Routing Decision</h2>
+              <p class="card-subtitle">Top intent scores relative to threshold and closest training neighbors.</p>
+            </div>
+            <span class="decision-badge is-idle" id="route-decision-badge">Awaiting ticket</span>
+          </div>
+
+          <div id="route-result-empty" class="empty-state">
+            <div class="empty-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 20h12M14 26h20M14 32h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="34" cy="19" r="3" fill="#1D4ED8"/>
+              </svg>
+            </div>
+            <p class="empty-title">No message routed yet</p>
+            <p class="empty-copy">
+              Submit a fictional ticket on the left to inspect its routing outcome, top three confidence bars, and nearest training messages.
+            </p>
+          </div>
+
+          <div id="route-result-loading" class="skeleton-stack" hidden aria-label="Routing ticket">
+            <div class="skeleton skeleton-banner"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-bar"></div>
+            <div class="skeleton skeleton-bar"></div>
+            <div class="skeleton skeleton-bar"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+
+          <div id="route-result-body" class="result-body" hidden>
+            <div class="decision-banner" id="decision-banner">
+              <div class="decision-banner-main">
+                <span class="decision-banner-title" id="decision-banner-title"></span>
+                <p class="decision-banner-copy" id="decision-banner-copy"></p>
+              </div>
+              <div class="decision-banner-actions" id="decision-banner-actions"></div>
+            </div>
+
+            <div class="top-intent-panel">
+              <div class="top-intent-labels">
+                <span class="section-eyebrow">Top Predicted Intent</span>
+                <h3 class="top-intent-name" id="top-intent-name">—</h3>
+                <code class="intent-slug" id="top-intent-slug">—</code>
+              </div>
+              <div class="top-intent-score-block">
+                <span class="top-intent-score mono" id="top-intent-score">—</span>
+                <div class="result-meta-row">
+                  <span class="meta-chip mono" id="result-threshold-chip">Threshold —</span>
+                  <span class="meta-chip mono" id="result-latency-chip">— ms</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-section">
+              <div class="section-eyebrow-row">
+                <h3 class="section-eyebrow">Confidence Distribution</h3>
+                <span class="threshold-legend">
+                  <span class="legend-tick" aria-hidden="true"></span>
+                  <span id="confidence-threshold-legend">Threshold —</span>
+                </span>
+              </div>
+              <div class="confidence-list" id="confidence-bars"></div>
+            </div>
+
+            <div class="result-section">
+              <div class="section-eyebrow-row">
+                <h3 class="section-eyebrow">Similar Training Messages</h3>
+                <span class="section-hint">Cosine similarity</span>
+              </div>
+              <div class="similar-list" id="similar-examples"></div>
+            </div>
+
+            <p class="safety-note">
+              Safety boundary: local intent classification only. No banking actions, refunds, or financial advice are generated.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review Queue View -->
+    <section
+      id="panel-queue"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-queue"
+      tabindex="0"
+      hidden
+    >
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Review Queue</h1>
+          <p class="view-subtitle">
+            Confirm or correct low-confidence tickets. Human feedback is saved separately and never automatically enters training or test sets.
+          </p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" class="btn btn-secondary" id="queue-refresh-btn">Refresh</button>
+          <button type="button" class="btn btn-primary" id="export-csv-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="queue-toolbar card">
+        <div class="segmented" role="group" aria-label="Ticket status filter">
+          <button type="button" class="seg-btn is-active" id="queue-filter-pending" data-status="pending" aria-pressed="true">
+            Pending
+            <span class="seg-count mono" id="queue-count-pending">0</span>
+          </button>
+          <button type="button" class="seg-btn" id="queue-filter-resolved" data-status="resolved" aria-pressed="false">
+            Resolved
+            <span class="seg-count mono" id="queue-count-resolved">0</span>
+          </button>
+        </div>
+
+        <div class="queue-search-wrap">
+          <label for="queue-search" class="sr-only">Filter queue tickets</label>
+          <input
+            type="search"
+            id="queue-search"
+            class="text-input"
+            placeholder="Filter by ticket ID, message, or intent label..."
+          >
+        </div>
+      </div>
+
+      <div id="queue-status-msg" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+      <div id="queue-loading" class="queue-skeletons" hidden aria-label="Loading tickets">
+        <div class="card skeleton-queue-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-card"></div></div>
+        <div class="card skeleton-queue-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-card"></div></div>
+      </div>
+
+      <div id="queue-empty" class="card empty-state empty-state-wide" hidden>
+        <p class="empty-title" id="queue-empty-title">No pending tickets</p>
+        <p class="empty-copy" id="queue-empty-copy">
+          Messages with low confidence or weak similarity to training examples appear here for review.
+        </p>
+      </div>
+
+      <div id="queue-list" class="queue-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Evaluation View -->
+    <section
+      id="panel-evaluation"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-evaluation"
+      tabindex="0"
+      hidden
+    >
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Model Evaluation</h1>
+          <p class="view-subtitle">
+            Offline evaluation on the official in-domain test set. Latency <code class="inline-code">p95_ms</code> reflects local single-query inference.
+          </p>
+        </div>
+        <div class="view-header-actions">
+          <span class="meta-chip mono" id="eval-model-pill">Model —</span>
+          <button type="button" class="btn btn-secondary" id="eval-refresh-btn">Refresh</button>
+        </div>
+      </div>
+
+      <div id="eval-loading" class="kpi-grid" hidden aria-label="Loading evaluation metrics">
+        <div class="card kpi-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-kpi"></div></div>
+        <div class="card kpi-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-kpi"></div></div>
+        <div class="card kpi-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-kpi"></div></div>
+        <div class="card kpi-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-kpi"></div></div>
+      </div>
+
+      <div id="eval-content">
+        <div class="kpi-grid" id="eval-kpi-grid" aria-label="Evaluation metrics summary"></div>
+
+        <div class="eval-grid">
+          <article class="card plot-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Accuracy vs. Coverage</h2>
+                <p class="card-subtitle">Routed accuracy across confidence thresholds on the offline test set.</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-swatch is-curve" aria-hidden="true"></span>Curve</span>
+                <span class="legend-item"><span class="legend-swatch is-active" aria-hidden="true"></span>Active threshold</span>
+              </div>
+            </div>
+
+            <div class="plot-wrap" id="curve-plot-wrap">
+              <div id="curve-empty" class="empty-state" hidden>
+                <p class="empty-title">No threshold curve returned</p>
+                <p class="empty-copy">The evaluation endpoint returned no curve points to display.</p>
+              </div>
+              <div id="curve-svg-host" class="curve-svg-host"></div>
+              <div id="curve-readout" class="curve-readout" aria-live="polite">
+                <div class="readout-item">
+                  <span class="readout-label">Selected Threshold</span>
+                  <span class="readout-value mono" id="readout-threshold">—</span>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label">Coverage</span>
+                  <span class="readout-value mono" id="readout-coverage">—</span>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label">Routed Accuracy</span>
+                  <span class="readout-value mono" id="readout-accuracy">—</span>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label">Sent to Review</span>
+                  <span class="readout-value mono" id="readout-review-rate">—</span>
+                </div>
+              </div>
+            </div>
+
+            <details class="curve-table-details">
+              <summary class="curve-table-summary">View threshold curve table</summary>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Threshold</th>
+                      <th scope="col">Coverage</th>
+                      <th scope="col">Routed Accuracy</th>
+                      <th scope="col">Review Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="curve-table-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+
+          <article class="card confusions-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top Confusions</h2>
+                <p class="card-subtitle">Most frequent actual vs. predicted mismatches in the test evaluation.</p>
+              </div>
+            </div>
+            <div id="confusions-list" class="confusions-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Intent Desk · Banking77 local triage console</span>
+      <span>Demo uses fictional messages only · Human feedback stored separately</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
